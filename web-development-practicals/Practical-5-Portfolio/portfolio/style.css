@@ -1,0 +1,332 @@
+/* ==========================================================
+   Practical 5 - Portfolio of Mohammad Rehaan
+   Dark navy theme with an amber accent.
+   ========================================================== */
+
+/* ---------- 1. Colour and font variables (change them in ONE place) ---------- */
+:root {
+  --bg: #0d1220;          /* page background  */
+  --panel: #151c30;       /* raised surfaces  */
+  --line: #263150;        /* borders          */
+  --text: #e7eaf3;        /* main text        */
+  --muted: #98a3c0;       /* secondary text   */
+  --accent: #ffb347;      /* amber accent     */
+  --accent-2: #4fd1c5;    /* teal accent      */
+
+  --font-body: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --font-head: Georgia, "Times New Roman", serif;
+}
+
+/* ---------- 2. Reset and base ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;        /* smooth scrolling when clicking nav links */
+  scroll-padding-top: 76px;       /* keeps headings below the sticky navbar */
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; }
+a { color: inherit; }
+ul, ol { list-style: none; }
+img { max-width: 100%; display: block; }
+
+.container { width: min(1080px, 100% - 40px); margin-inline: auto; }
+
+/* Visible keyboard focus for accessibility */
+:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }
+
+.skip-link {
+  position: absolute; left: 12px; top: -60px;
+  background: var(--accent); color: #1a1200;
+  padding: 8px 14px; border-radius: 6px; z-index: 100;
+}
+.skip-link:focus { top: 12px; }
+
+/* ---------- 3. Navigation bar ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(13, 18, 32, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+
+.brand { font: bold 1.5rem var(--font-head); text-decoration: none; color: var(--accent); }
+
+.nav-links { display: flex; gap: 6px; }
+.nav-links a {
+  position: relative;
+  display: block;
+  padding: 8px 14px;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+/* Underline that grows on hover and stays on the active section */
+.nav-links a::after {
+  content: "";
+  position: absolute; left: 14px; right: 14px; bottom: 2px;
+  height: 2px; background: var(--accent);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.25s;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--text); }
+.nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+
+/* Hamburger button - hidden on desktop */
+.menu-toggle {
+  display: none;
+  background: none; border: 1px solid var(--line); border-radius: 8px;
+  width: 44px; height: 44px; cursor: pointer;
+  flex-direction: column; justify-content: center; align-items: center; gap: 5px;
+}
+.menu-toggle span { width: 20px; height: 2px; background: var(--text); transition: transform 0.25s, opacity 0.25s; }
+.menu-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-toggle.open span:nth-child(2) { opacity: 0; }
+.menu-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ---------- 4. Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 12px 26px;
+  border-radius: 10px;
+  font: 600 1rem var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.2s, background 0.2s, border-color 0.2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--accent); color: #1a1200; }
+.btn-primary:hover { background: #ffc46e; }
+.btn-ghost { border-color: var(--line); color: var(--text); }
+.btn-ghost:hover { border-color: var(--accent-2); }
+
+/* ---------- 5. Hero ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 56px;
+  align-items: center;
+  min-height: calc(100vh - 66px);
+  padding-block: 56px;
+  animation: heroIn 0.8s ease both;     /* one gentle entrance on page load */
+}
+@keyframes heroIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+.greeting { color: var(--accent-2); font-weight: 600; }
+.hero h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); margin: 4px 0 10px; }
+
+.role { font-size: 1.3rem; color: var(--muted); min-height: 2rem; }
+.typed { color: var(--accent); font-weight: 600; }
+.cursor { color: var(--accent); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.intro { max-width: 52ch; margin: 18px 0 28px; color: var(--muted); font-size: 1.05rem; }
+
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+.hello-message {
+  margin-top: 22px;
+  padding: 14px 18px;
+  max-width: 52ch;
+  border-left: 4px solid var(--accent-2);
+  background: var(--panel);
+  border-radius: 0 10px 10px 0;
+}
+
+/* Photo with an offset amber frame behind it */
+.hero-photo { position: relative; justify-self: center; width: min(100%, 340px); }
+.hero-photo::before {
+  content: "";
+  position: absolute; inset: 14px -14px -14px 14px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+}
+.hero-photo img {
+  position: relative;
+  width: 100%; height: auto;
+  aspect-ratio: 1 / 1; object-fit: cover;
+  border-radius: 50%;
+  background: var(--panel);
+}
+
+/* Add-photo button sits on top of the photo, near the bottom */
+.photo-btn {
+  position: absolute; left: 50%; bottom: 6%; transform: translateX(-50%);
+  padding: 8px 20px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(13, 18, 32, 0.85);
+  color: var(--text);
+  font: 600 0.9rem var(--font-body);
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: border-color 0.2s, color 0.2s;
+}
+.photo-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ---------- 6. Generic section styles ---------- */
+.section { padding-block: 84px 20px; }
+.section > h2 {
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 18px;
+}
+/* Thin line after each section heading */
+.section > h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+.prose p { color: var(--muted); margin-bottom: 16px; max-width: 62ch; }
+
+/* ---------- 7. About ---------- */
+.about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; }
+.facts { display: grid; gap: 14px; align-content: start; }
+.facts div { padding: 14px 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.facts dt { font-size: 0.85rem; color: var(--accent-2); }
+.facts dd { color: var(--text); }
+
+/* ---------- 8. Education timeline (a real sequence, so a timeline fits) ---------- */
+.timeline { border-left: 2px solid var(--line); margin-left: 8px; }
+.timeline li { position: relative; padding: 0 0 34px 30px; }
+.timeline li::before {
+  content: "";
+  position: absolute; left: -8px; top: 6px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--bg); border: 3px solid var(--accent);
+}
+.timeline .when { color: var(--accent); font-size: 0.9rem; font-weight: 600; }
+.timeline h3 { font-size: 1.25rem; margin: 2px 0 4px; }
+.timeline li p:last-child { color: var(--muted); }
+
+/* ---------- 9. Skills ---------- */
+.skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.skill-group { padding: 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+.skill-group h3 { font-size: 1.1rem; margin-bottom: 14px; }
+.skill-group.next { border-style: dashed; background: transparent; }   /* dashed = not yet mastered */
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li {
+  padding: 5px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  background: var(--bg);
+  transition: border-color 0.2s, color 0.2s;
+}
+.chips li:hover { border-color: var(--accent); color: var(--accent); }
+.chips.small { margin-top: 14px; }
+.chips.small li { font-size: 0.8rem; padding: 2px 12px; color: var(--muted); }
+
+/* ---------- 10. Projects (rows instead of cards) ---------- */
+.project-list { border-top: 1px solid var(--line); }
+.project {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 28px;
+  padding: 30px 0;
+  border-bottom: 1px solid var(--line);
+}
+.project h3 { font-size: 1.4rem; margin-bottom: 8px; transition: color 0.2s; }
+.project:hover h3 { color: var(--accent); }
+.project p { color: var(--muted); max-width: 62ch; }
+
+.project-link {
+  flex-shrink: 0;
+  padding: 8px 20px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+.project-link:hover { background: var(--accent); color: #1a1200; }
+
+/* ---------- 11. Contact ---------- */
+.contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; }
+
+.social { margin-top: 24px; display: grid; gap: 10px; }
+.social a {
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.social a:hover { color: var(--accent); border-color: var(--accent); }
+
+.contact-form { display: grid; gap: 8px; padding: 26px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
+.contact-form label { font-size: 0.9rem; color: var(--muted); }
+.contact-form input, .contact-form textarea {
+  width: 100%;
+  padding: 11px 14px;
+  margin-bottom: 8px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  resize: vertical;
+}
+.contact-form input:focus, .contact-form textarea:focus { border-color: var(--accent-2); outline: none; }
+.contact-form .invalid { border-color: #ff6b6b; }
+.form-status { min-height: 1.5rem; font-size: 0.9rem; color: var(--accent-2); }
+.form-status.error { color: #ff8e8e; }
+
+/* ---------- 12. Footer and back-to-top ---------- */
+.site-footer { margin-top: 84px; padding: 26px 20px; text-align: center; color: var(--muted); border-top: 1px solid var(--line); font-size: 0.9rem; }
+
+.to-top {
+  position: fixed; right: 22px; bottom: 22px;
+  width: 46px; height: 46px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--accent); color: #1a1200;
+  text-decoration: none; font-weight: bold; font-size: 1.2rem;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+}
+.to-top.show { opacity: 1; pointer-events: auto; }
+.to-top:hover { transform: translateY(-3px); }
+
+/* ---------- 13. Responsive design ---------- */
+/* Tablet */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; text-align: left; min-height: auto; gap: 40px; }
+  .hero-photo { order: -1; width: min(100%, 260px); justify-self: start; margin-right: 18px; }
+  .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+}
+
+/* Mobile: hamburger menu */
+@media (max-width: 720px) {
+  .menu-toggle { display: flex; }
+
+  .nav-links {
+    position: absolute; top: 66px; left: 0; right: 0;
+    flex-direction: column; gap: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding: 8px 20px 16px;
+    display: none;                    /* hidden until the hamburger is clicked */
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a { padding: 12px 4px; }
+  .nav-links a::after { left: 4px; right: auto; width: 40px; }
+
+  .skills-grid { grid-template-columns: 1fr; }
+  .project { flex-direction: column; gap: 16px; }
+  .section { padding-top: 64px; }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}

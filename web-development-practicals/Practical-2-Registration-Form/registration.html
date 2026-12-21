@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration Form</title>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+      line-height: 1.5;
+    }
+
+    /* ---------- Page header ---------- */
+    .page-header {
+      background: linear-gradient(120deg, #0f766e, #0ea5e9);
+      color: #fff;
+      text-align: center;
+      padding: 40px 16px 70px;
+    }
+    .page-header h1 { font-size: 2rem; }
+    .page-header p  { opacity: 0.9; margin-top: 6px; }
+
+    /* ---------- White cards (form + table) ---------- */
+    .card {
+      max-width: 760px;
+      margin: -40px auto 28px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+    }
+    .card h2 { margin-bottom: 18px; color: #0f766e; font-size: 1.3rem; }
+
+    /* ---------- Form layout ---------- */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .field { display: flex; flex-direction: column; }
+    .field.full { grid-column: 1 / -1; }
+
+    label, .group-title { font-weight: 600; margin-bottom: 6px; font-size: 0.95rem; }
+    .required { color: #dc2626; }
+
+    input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select {
+      padding: 11px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #f8fafc;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #0ea5e9;
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+      background: #fff;
+    }
+
+    /* Red border only AFTER the user has typed something invalid */
+    input:not(:placeholder-shown):invalid { border-color: #dc2626; }
+    input:not(:placeholder-shown):valid   { border-color: #16a34a; }
+
+    .hint { font-size: 0.8rem; color: #64748b; margin-top: 4px; }
+
+    /* Radio buttons side by side */
+    .radio-row { display: flex; gap: 22px; flex-wrap: wrap; padding: 8px 0; }
+    .radio-row label { font-weight: 400; display: flex; align-items: center; gap: 6px; margin: 0; cursor: pointer; }
+    fieldset { border: none; }
+
+    /* ---------- Buttons ---------- */
+    button {
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(120deg, #0f766e, #0ea5e9);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    button:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(14, 165, 233, 0.35); }
+
+    /* ---------- Success message (hidden until form is valid) ---------- */
+    #message {
+      display: none;
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 10px;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 600;
+    }
+
+    /* ---------- Students table ---------- */
+    .table-wrap { overflow-x: auto; }   /* lets the table scroll on small phones */
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+    th { background: #0f766e; color: #fff; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    tr:hover td { background: #e0f2fe; }
+    .note { margin-top: 10px; font-size: 0.85rem; color: #64748b; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .card { margin-left: 12px; margin-right: 12px; padding: 22px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="page-header">
+    <h1>Student Registration</h1>
+    <p>Fill in your details to register for a course</p>
+  </header>
+
+  <!-- ===================== REGISTRATION FORM ===================== -->
+  <main>
+    <section class="card">
+      <h2>Registration Form</h2>
+
+      <!-- "novalidate" is NOT used, so the browser's built-in validation also runs -->
+      <form id="registrationForm">
+        <div class="form-grid">
+
+          <!-- Name: letters and spaces only, at least 3 characters -->
+          <div class="field full">
+            <label for="name">Full Name <span class="required">*</span></label>
+            <input type="text" id="name" name="name" placeholder="e.g. Mohammad Rehaan"
+                   required minlength="3" pattern="[A-Za-z ]+" title="Use letters and spaces only">
+          </div>
+
+          <!-- Email: browser checks the email format automatically -->
+          <div class="field">
+            <label for="email">Email <span class="required">*</span></label>
+            <input type="email" id="email" name="email" placeholder="name@example.com" required>
+          </div>
+
+          <!-- Phone: exactly 10 digits, starting with 6-9 (Indian mobile number) -->
+          <div class="field">
+            <label for="phone">Phone Number <span class="required">*</span></label>
+            <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number"
+                   required pattern="[6-9][0-9]{9}" maxlength="10"
+                   title="Enter a 10-digit mobile number starting with 6, 7, 8 or 9">
+            <span class="hint">10 digits, starting with 6-9</span>
+          </div>
+
+          <!-- Date of birth: JavaScript below stops future dates -->
+          <div class="field">
+            <label for="dob">Date of Birth <span class="required">*</span></label>
+            <input type="date" id="dob" name="dob" required>
+          </div>
+
+          <!-- Course dropdown -->
+          <div class="field">
+            <label for="course">Course <span class="required">*</span></label>
+            <select id="course" name="course" required>
+              <option value="">-- Select a course --</option>
+              <option>B.Tech CSE (AI &amp; ML)</option>
+              <option>B.Tech CSE (Core)</option>
+              <option>BCA</option>
+              <option>BBA</option>
+              <option>MBA</option>
+            </select>
+          </div>
+
+          <!-- Gender radio buttons: same name = only one can be chosen -->
+          <fieldset class="field full">
+            <legend class="group-title">Gender <span class="required">*</span></legend>
+            <div class="radio-row">
+              <label><input type="radio" name="gender" value="Male" required> Male</label>
+              <label><input type="radio" name="gender" value="Female"> Female</label>
+              <label><input type="radio" name="gender" value="Other"> Other</label>
+            </div>
+          </fieldset>
+
+          <div class="field full">
+            <button type="submit">Submit Registration</button>
+          </div>
+        </div>
+
+        <div id="message" role="status"></div>
+      </form>
+    </section>
+
+    <!-- ===================== STUDENTS TABLE ===================== -->
+    <section class="card">
+      <h2>Registered Students</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Roll Number</th><th>Course</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Aarav Sharma</td><td>CSE2026001</td><td>B.Tech CSE (AI &amp; ML)</td></tr>
+            <tr><td>Priya Verma</td><td>CSE2026002</td><td>B.Tech CSE (Core)</td></tr>
+            <tr><td>Rohan Singh</td><td>BCA2026003</td><td>BCA</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">These three students are sample data used for the practical.</p>
+    </section>
+  </main>
+
+  <script>
+    // ----- 1. Stop the user from choosing a future date of birth -----
+    const dobInput = document.getElementById("dob");
+    const today = new Date().toISOString().split("T")[0];   // today as YYYY-MM-DD
+    dobInput.max = today;
+
+    // ----- 2. Handle the form submit -----
+    const form = document.getElementById("registrationForm");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();   // stop the page from reloading (there is no server)
+
+      // Extra check: the student should be at least 15 years old
+      const birthYear = new Date(dobInput.value).getFullYear();
+      const age = new Date().getFullYear() - birthYear;
+      if (age < 15) {
+        dobInput.setCustomValidity("Please enter a valid date of birth.");
+        dobInput.reportValidity();
+        dobInput.setCustomValidity("");
+        return;
+      }
+
+      // Show a friendly success message using the name that was typed
+      const name = document.getElementById("name").value.trim();
+      message.textContent = "Thank you, " + name + "! Your registration was submitted successfully.";
+      message.style.display = "block";
+      form.reset();
+    });
+  </script>
+</body>
+</html>

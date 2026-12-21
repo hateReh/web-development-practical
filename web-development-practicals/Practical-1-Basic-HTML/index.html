@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mohammad Rehaan | My Introduction</title>
+
+  <style>
+    /* ---------- Basic reset and page background ---------- */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+      color: #1f2937;
+      background: linear-gradient(135deg, #e0e7ff 0%, #f5f3ff 50%, #fce7f3 100%);
+      min-height: 100vh;
+      padding: 40px 16px;
+    }
+
+    /* ---------- Main card that holds everything ---------- */
+    .card {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 20px 45px rgba(79, 70, 229, 0.15);
+      overflow: hidden;
+    }
+
+    /* ---------- Top banner with photo and name ---------- */
+    .banner {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding: 36px;
+      background: linear-gradient(120deg, #4f46e5, #7c3aed);
+      color: #ffffff;
+    }
+
+    .banner img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 5px solid rgba(255, 255, 255, 0.8);
+      object-fit: cover;
+      background: #ffffff;
+    }
+
+    .banner h1 { font-size: 2.4rem; line-height: 1.15; }
+    .banner p  { margin-top: 6px; opacity: 0.9; }
+
+
+    /* ---------- Add-photo button ---------- */
+    .photo-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .photo-btn {
+      padding: 7px 18px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      border-radius: 999px;
+      background: transparent;
+      color: #ffffff;
+      font: 600 0.9rem "Segoe UI", Arial, sans-serif;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .photo-btn:hover { background: #ffffff; color: #4f46e5; }
+
+    /* ---------- Content area ---------- */
+    .content { padding: 32px 36px 36px; }
+
+    .content h2 {
+      font-size: 1.3rem;
+      color: #4f46e5;
+      margin: 26px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #e0e7ff;
+    }
+    .content h2:first-child { margin-top: 0; }
+
+    .content ul { padding-left: 22px; }
+    .content li { margin-bottom: 6px; }
+
+    /* ---------- Social links as buttons ---------- */
+    .links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+
+    .links a {
+      display: inline-block;
+      padding: 10px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      color: #ffffff;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .links a:hover { transform: translateY(-3px); box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); }
+    .links .github   { background: #24292f; }
+    .links .linkedin { background: #0a66c2; }
+
+    footer { text-align: center; padding: 16px; font-size: 0.85rem; color: #6b7280; background: #f9fafb; }
+
+    /* ---------- Responsive: stack the banner on small screens ---------- */
+    @media (max-width: 600px) {
+      .banner { flex-direction: column; text-align: center; padding: 28px 20px; }
+      .banner h1 { font-size: 1.9rem; }
+      .content { padding: 24px 20px; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="card">
+
+    <!-- Header: photo + name (main heading) -->
+    <header class="banner">
+      <!-- PHOTO: photo.jpg is in this same folder. Use the "Add photo" button to preview a different picture. -->
+      <div class="photo-wrap">
+        <img id="profilePhoto"
+        src="photo.jpg"
+        alt="Photograph of Mohammad Rehaan">
+        <!-- "Add photo" button: opens the file picker (see the script at the bottom) -->
+        <button type="button" id="photoBtn" class="photo-btn">Add photo</button>
+        <input type="file" id="photoInput" accept="image/*" hidden>
+      </div>
+      <div>
+        <h1>Mohammad Rehaan</h1>
+        <p>First-year B.Tech Computer Science Engineering student</p>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- Short introduction -->
+      <h2>About Me</h2>
+      <p>
+        Hello! I'm Rehaan, a first-year Computer Science Engineering student who enjoys
+        turning ideas into working programs. I'm curious about Artificial Intelligence and
+        Full Stack Development, and I'm learning the basics of web development one project at a time.
+      </p>
+
+      <!-- Education details using a list -->
+      <h2>Education</h2>
+      <ul>
+        <li><strong>B.Tech Computer Science Engineering (AI &amp; ML, with IBM)</strong> &ndash; Rungta International Skills University, Bhilai (1st year)</li>
+        <li><strong>Class XII:</strong> [Add your school name, board and year]</li>
+        <li><strong>Class X:</strong> [Add your school name, board and year]</li>
+      </ul>
+
+      <!-- Hobbies using a list -->
+      <h2>Hobbies &amp; Interests</h2>
+      <ul>
+        <li>Exploring new technology</li>
+        <li>Artificial Intelligence</li>
+        <li>Full Stack Development</li>
+        <li>Playing and watching sports</li>
+        <li>Listening to music</li>
+      </ul>
+
+      <!-- Clickable profile links (replace the placeholders!) -->
+      <h2>Find Me Online</h2>
+      <div class="links">
+        <a class="github" href="https://github.com/hateReh" target="_blank" rel="noopener">GitHub</a>
+        <a class="linkedin" href="https://www.linkedin.com/in/mohammad-rehaan-93386a427/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+
+    <footer>Practical 1 &ndash; Basic HTML | Web Development Lab</footer>
+  </main>
+
+  <script>
+    // ===== Add photo feature =====
+    // The visitor picks an image file; we shrink it, show it, and remember it in this browser.
+    const photo = document.getElementById("profilePhoto");
+    const photoBtn = document.getElementById("photoBtn");
+    const photoInput = document.getElementById("photoInput");
+    const STORAGE_KEY = "practical1-photo";
+
+    // 1. If a photo was added earlier, show it again
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) { photo.src = saved; photoBtn.textContent = "Change photo"; }
+    } catch (e) { /* storage not available - ignore */ }
+
+    // 2. Clicking the button opens the file picker
+    photoBtn.addEventListener("click", function () { photoInput.click(); });
+
+    // 3. When a file is chosen, read it and display it
+    photoInput.addEventListener("change", function () {
+      const file = photoInput.files[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/")) { photoBtn.textContent = "Please choose an image"; return; }
+
+      const reader = new FileReader();
+      reader.onload = function () {
+        const img = new Image();
+        img.onload = function () {
+          // Shrink big photos to max 600px so they save easily
+          const scale = Math.min(1, 600 / Math.max(img.width, img.height));
+          const canvas = document.createElement("canvas");
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          const result = canvas.toDataURL("image/jpeg", 0.85);
+
+          photo.src = result;
+          photoBtn.textContent = "Change photo";
+          try { localStorage.setItem(STORAGE_KEY, result); } catch (e) { /* too big or blocked - still shown */ }
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  </script>
+</body>
+</html>

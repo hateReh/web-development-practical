@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="calculator">
+    <h1>Simple Calculator</h1>
+    <p class="subtitle">Enter two numbers and choose an operation</p>
+
+    <!-- Two input boxes -->
+    <div class="inputs">
+      <div class="input-group">
+        <label for="num1">First number</label>
+        <input type="number" id="num1" placeholder="e.g. 12" step="any">
+      </div>
+      <div class="input-group">
+        <label for="num2">Second number</label>
+        <input type="number" id="num2" placeholder="e.g. 4" step="any">
+      </div>
+    </div>
+
+    <!-- Four operation buttons (+ a clear button) -->
+    <div class="buttons">
+      <button class="op add"      onclick="calculate('add')"      aria-label="Add">+</button>
+      <button class="op subtract" onclick="calculate('subtract')" aria-label="Subtract">&minus;</button>
+      <button class="op multiply" onclick="calculate('multiply')" aria-label="Multiply">&times;</button>
+      <button class="op divide"   onclick="calculate('divide')"   aria-label="Divide">&divide;</button>
+    </div>
+
+    <!-- The result is written here by script.js -->
+    <div id="result" class="result" role="status" aria-live="polite">Result will appear here</div>
+
+    <button class="clear" onclick="clearAll()">Clear</button>
+  </main>
+
+  <!-- Load JavaScript at the end so the page elements already exist -->
+  <script src="script.js"></script>
+</body>
+</html>

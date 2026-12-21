@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mohammad Rehaan | Portfolio</title>
+  <meta name="description" content="Portfolio of Mohammad Rehaan, a first-year Computer Science Engineering student interested in AI and full stack development.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Lets keyboard users jump past the navigation -->
+  <a class="skip-link" href="#home">Skip to content</a>
+
+  <!-- ===================== NAVIGATION BAR ===================== -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a href="#home" class="brand">Rehaan</a>
+
+      <!-- Hamburger button (only visible on small screens) -->
+      <button id="menuToggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul id="navLinks" class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Me</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===================== 1. HOME (HERO) ===================== -->
+    <section id="home" class="hero container">
+      <div class="hero-text">
+        <p id="greeting" class="greeting">Hello, I'm</p>
+        <h1>Mohammad Rehaan</h1>
+        <!-- The role text below is typed out by script.js -->
+        <p class="role">I'm a <span id="typedRole" class="typed">CSE student</span><span class="cursor" aria-hidden="true">|</span></p>
+        <p class="intro">
+          I'm a first-year Computer Science Engineering student who likes building things
+          that work and look good. I'm exploring Artificial Intelligence and full stack
+          development, and this site is where I keep what I learn.
+        </p>
+
+        <div class="hero-actions">
+          <!-- JavaScript interaction: this button shows a message -->
+          <button id="helloBtn" class="btn btn-primary" type="button">Say hello</button>
+          <a href="#projects" class="btn btn-ghost">View my projects</a>
+        </div>
+
+        <!-- The message appears here after clicking "Say hello" -->
+        <p id="helloMessage" class="hello-message" role="status" aria-live="polite" hidden></p>
+      </div>
+
+      <div class="hero-photo">
+        <!-- PHOTO: assets/profile.jpg. Use the "Add photo" button to preview a different picture. -->
+        <img id="profilePhoto" src="assets/profile.jpg" alt="Portrait of Mohammad Rehaan" width="400" height="400">
+        <!-- Add photo button: pick an image from your device -->
+        <button type="button" id="photoBtn" class="photo-btn">Add photo</button>
+        <input type="file" id="photoInput" accept="image/*" hidden>
+      </div>
+    </section>
+
+    <!-- ===================== 2. ABOUT ME ===================== -->
+    <section id="about" class="section container">
+      <h2>About me</h2>
+      <div class="about-grid">
+        <div class="prose">
+          <p>
+            I'm Mohammad Rehaan, a B.Tech Computer Science Engineering student
+            (AI &amp; ML, in association with IBM) at Rungta International Skills University.
+            I enjoy the moment when a program finally does what I
+            imagined.
+          </p>
+          <p>
+            Right now I'm learning Python and web development, practising problem solving,
+            and building small projects to understand the fundamentals properly. My long-term goal
+            is to become a full stack developer who can also work with AI.
+          </p>
+          <p>
+            Away from the screen, I follow sports and listen to a lot of music.
+          </p>
+        </div>
+
+        <dl class="facts">
+          <div><dt>Studying</dt><dd>B.Tech CSE (AI &amp; ML)</dd></div>
+          <div><dt>Year</dt><dd>First year</dd></div>
+          <div><dt>Interests</dt><dd>Technology, AI, full stack development, sports, music</dd></div>
+          <div><dt>Currently learning</dt><dd>Python, HTML/CSS/JavaScript, problem solving</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===================== 3. EDUCATION ===================== -->
+    <section id="education" class="section container">
+      <h2>Education</h2>
+      <ol class="timeline">
+        <li>
+          <p class="when">2026 &ndash; present</p>
+          <h3>B.Tech Computer Science Engineering (AI &amp; ML with IBM)</h3>
+          <p>Rungta International Skills University, Bhilai. Currently in the first year.</p>
+        </li>
+        <li>
+          <p class="when">[Add year]</p>
+          <h3>Class XII</h3>
+          <p>[Add your school name, board and stream]</p>
+        </li>
+        <li>
+          <p class="when">[Add year]</p>
+          <h3>Class X</h3>
+          <p>[Add your school name and board]</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===================== 4. SKILLS ===================== -->
+    <section id="skills" class="section container">
+      <h2>Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>Web development</h3>
+          <ul class="chips">
+            <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Responsive design</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Programming and data</h3>
+          <ul class="chips">
+            <li>Python</li><li>pandas</li><li>matplotlib</li><li>Problem solving</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Tools</h3>
+          <ul class="chips">
+            <li>VS Code</li><li>Git &amp; GitHub</li><li>Google Colab</li>
+          </ul>
+        </div>
+        <div class="skill-group next">
+          <h3>Learning next</h3>
+          <ul class="chips">
+            <li>Data structures</li><li>Machine learning basics</li><li>Backend development</li><li>Databases</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 5. PROJECTS ===================== -->
+    <section id="projects" class="section container">
+      <h2>Projects</h2>
+      <ul class="project-list">
+
+        <li class="project">
+          <div>
+            <h3>College Attendance Analyzer</h3>
+            <p>
+              A menu-driven Python program that reads attendance data and calculates each
+              student's attendance percentage, lists students below 75%, shows subject-wise
+              averages and draws bar and pie charts.
+            </p>
+            <ul class="chips small"><li>Python</li><li>pandas</li><li>matplotlib</li></ul>
+          </div>
+          <!-- TODO: change this to your attendance analyzer repository link once it is on GitHub -->
+          <a class="project-link" href="https://github.com/hateReh" target="_blank" rel="noopener">View code</a>
+        </li>
+
+        <li class="project">
+          <div>
+            <h3>Simple Calculator</h3>
+            <p>
+              A calculator that adds, subtracts, multiplies and divides two numbers,
+              checks for empty input and handles division by zero.
+            </p>
+            <ul class="chips small"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          </div>
+          <a class="project-link" href="https://github.com/hateReh/web-development-practicals/tree/main/Practical-4-Calculator" target="_blank" rel="noopener">View code</a>
+        </li>
+
+        <li class="project">
+          <div>
+            <h3>Personal Portfolio Website</h3>
+            <p>
+              The site you are looking at: a responsive, dark-themed portfolio written with
+              plain HTML, CSS and JavaScript and no frameworks.
+            </p>
+            <ul class="chips small"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          </div>
+          <a class="project-link" href="https://github.com/hateReh/web-development-practicals/tree/main/Practical-5-Portfolio/portfolio" target="_blank" rel="noopener">View code</a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===================== 6. CONTACT ===================== -->
+    <section id="contact" class="section container">
+      <h2>Contact</h2>
+      <div class="contact-grid">
+        <div class="prose">
+          <p>
+            Have a question, an idea or an opportunity? Send me a message and I'll
+            get back to you.
+          </p>
+          <ul class="social">
+            <!-- TODO: replace the placeholders below with your real details -->
+            <li><a href="mailto:YOUR-EMAIL@example.com">YOUR-EMAIL@example.com</a></li>
+            <li><a href="https://github.com/hateReh" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/mohammad-rehaan-93386a427/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://www.instagram.com/YOUR-INSTAGRAM-USERNAME" target="_blank" rel="noopener">Instagram</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact form: opens the visitor's email app with the message filled in -->
+        <form id="contactForm" class="contact-form" novalidate>
+          <label for="cName">Your name</label>
+          <input id="cName" type="text" required autocomplete="name">
+
+          <label for="cEmail">Your email</label>
+          <input id="cEmail" type="email" required autocomplete="email">
+
+          <label for="cMessage">Message</label>
+          <textarea id="cMessage" rows="5" required></textarea>
+
+          <button class="btn btn-primary" type="submit">Send message</button>
+          <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year">2026</span> Mohammad Rehaan. Built with HTML, CSS and JavaScript.</p>
+  </footer>
+
+  <!-- Back-to-top button (appears after scrolling) -->
+  <a href="#home" id="toTop" class="to-top" aria-label="Back to top">&uarr;</a>
+
+  <script src="script.js"></script>
+</body>
+</html>
